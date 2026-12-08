@@ -48,6 +48,50 @@ namespace Lab11
                 Console.WriteLine($"{variant} — не простое число");
             }
             Console.WriteLine();
+
+            Console.WriteLine("Шаг 3. continue для пропуска элементов:");
+
+            int[] works = { 1, 0, 1, 1, 0, 0, 1, 1 };
+            int passed = 0;
+            int sum = 0;
+
+            for (int i = 0; i < works.Length; i++)
+            {
+                if (works[i] == 0)
+                {
+                    continue;
+                }
+
+                passed++;
+                sum += works[i];
+            }
+
+            Console.WriteLine($"Работ сдано: {passed}");
+            Console.WriteLine();
+
+            Console.WriteLine("Шаг 4. Дубликаты в массиве:");
+
+            int[] values = { 3, 7, 2, 7, 9, 3 };
+            bool duplicateFound = false;
+
+            for (int i = 0; i < values.Length; i++)
+            {
+                for (int j = i + 1; j < values.Length; j++)
+                {
+                    if (values[i] == values[j])
+                    {
+                        Console.WriteLine($"Дубликат: {values[i]} (номера {i + 1} и {j + 1})");
+                        duplicateFound = true;
+                        break;
+                    }
+                }
+
+                if (duplicateFound)
+                {
+                    break;
+                }
+            }
+            Console.WriteLine();
         }
 
         static bool CheckPrime(int number)
